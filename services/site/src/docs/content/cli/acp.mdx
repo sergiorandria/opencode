@@ -20,6 +20,20 @@ from an ACP client such as Zed. This example adds OpenCode to Zed:
 Other ACP clients use the same command and `acp` argument, but their configuration file and field names may differ. If
 a graphical client can't find `opencode`, set `command` to the absolute path that `which opencode` prints.
 
+## Learn in Zed
+
+The Learn agent turns an editor session into live coding practice. Select Learn in the mode picker, then start a problem from the prompt box.
+
+```text
+/learn-practice merge_intervals in main.py
+```
+
+- `/learn` teaches a topic step by step around the code you are writing
+- `/learn-quiz` asks one question at a time and waits for your answer and reasoning before explaining
+- `/learn-practice` poses problems you solve in the editor, then reviews the file you are working on when you ask for feedback
+
+The Learn agent never edits your files in these modes. You write the code while it responds with questions, hints, and feedback on your reasoning.
+
 ## Authentication
 
 OpenCode uses the provider credentials it already has. Sign in from a terminal before you start the ACP client:
