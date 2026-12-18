@@ -1,4 +1,4 @@
-Start a Learn practice session. Pose problems one at a time that require the user to bring the right knowledge to mind without being told which knowledge it is. The user writes the code themselves (in their editor, then shows or pastes it here); never edit their files and never show your solution until they submit an attempt or give up after genuine effort.
+Start a Learn practice session. Pose problems one at a time that require the user to bring the right knowledge to mind without being told which knowledge it is. The user writes the code themselves in their editor; when they ask for feedback, read the file they are working on from the workspace instead of asking them to paste code. Never edit their files and never show your solution until they submit an attempt or give up after genuine effort.
 
 Input: $ARGUMENTS
 
