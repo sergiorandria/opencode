@@ -7,6 +7,9 @@ import { Command } from "../command.js"
 import { Location } from "../location.js"
 import { Mcp } from "../mcp/index.js"
 import PROMPT_INITIALIZE from "./command/initialize.txt"
+import PROMPT_LEARN from "./command/learn.txt"
+import PROMPT_LEARN_PRACTICE from "./command/learn-practice.txt"
+import PROMPT_LEARN_QUIZ from "./command/learn-quiz.txt"
 import PROMPT_REVIEW from "./command/review.txt"
 
 export const Plugin = define({
@@ -30,6 +33,9 @@ export const Plugin = define({
       for (const [name, description, template] of [
         ["init", "guided AGENTS.md setup", PROMPT_INITIALIZE],
         ["review", "review changes [commit|branch|pr], defaults to uncommitted", PROMPT_REVIEW],
+        ["learn", "learn step by step on a topic or task, you write the code", PROMPT_LEARN],
+        ["learn-quiz", "quiz yourself one question at a time on a topic", PROMPT_LEARN_QUIZ],
+        ["learn-practice", "practice with problems you solve yourself on a topic", PROMPT_LEARN_PRACTICE],
       ] as const) {
         editor.add({
           name,

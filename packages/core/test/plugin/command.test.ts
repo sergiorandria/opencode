@@ -17,6 +17,9 @@ import { location } from "../fixture/location"
 import { testEffect } from "../lib/effect"
 import { host } from "./host"
 import PROMPT_INITIALIZE from "../../src/plugin/command/initialize.txt"
+import PROMPT_LEARN from "../../src/plugin/command/learn.txt"
+import PROMPT_LEARN_PRACTICE from "../../src/plugin/command/learn-practice.txt"
+import PROMPT_LEARN_QUIZ from "../../src/plugin/command/learn-quiz.txt"
 import PROMPT_REVIEW from "../../src/plugin/command/review.txt"
 
 const directory = AbsolutePath.make("/repo/packages/app")
@@ -33,7 +36,7 @@ const it = testEffect(
 )
 
 describe("CommandPlugin.Plugin", () => {
-  it.effect("registers built-in init and review commands", () =>
+  it.effect("registers built-in init, review, and learn commands", () =>
     Effect.gen(function* () {
       const command = yield* Command.Service
       const prompts: {
@@ -78,6 +81,18 @@ describe("CommandPlugin.Plugin", () => {
         name: "review",
         description: "review changes [commit|branch|pr], defaults to uncommitted",
       })
+      expect(yield* command.get("learn")).toMatchObject({
+        name: "learn",
+        description: "learn step by step on a topic or task, you write the code",
+      })
+      expect(yield* command.get("learn-quiz")).toMatchObject({
+        name: "learn-quiz",
+        description: "quiz yourself one question at a time on a topic",
+      })
+      expect(yield* command.get("learn-practice")).toMatchObject({
+        name: "learn-practice",
+        description: "practice with problems you solve yourself on a topic",
+      })
       yield* command.execute({
         name: "init",
         invocation: {
@@ -110,6 +125,30 @@ describe("CommandPlugin.Plugin", () => {
           delivery: "steer",
         },
       })
+      yield* command.execute({
+        name: "learn-quiz",
+        invocation: {
+          sessionID: Session.ID.make("ses_test"),
+          prompt: { text: "closures" },
+          delivery: "steer",
+        },
+      })
+      yield* command.execute({
+        name: "learn",
+        invocation: {
+          sessionID: Session.ID.make("ses_test"),
+          prompt: { text: "recursion" },
+          delivery: "steer",
+        },
+      })
+      yield* command.execute({
+        name: "learn-practice",
+        invocation: {
+          sessionID: Session.ID.make("ses_test"),
+          prompt: { text: "sorting" },
+          delivery: "steer",
+        },
+      })
       expect(prompts).toEqual([
         {
           text: PROMPT_INITIALIZE.replace("${path}", project).replaceAll("$ARGUMENTS", "extra context"),
@@ -128,6 +167,21 @@ describe("CommandPlugin.Plugin", () => {
         },
         {
           text: PROMPT_REVIEW.replace("${path}", project).replaceAll("$ARGUMENTS", ""),
+          files: undefined,
+          delivery: "steer",
+        },
+        {
+          text: PROMPT_LEARN_QUIZ.replace("${path}", project).replaceAll("$ARGUMENTS", "closures"),
+          files: undefined,
+          delivery: "steer",
+        },
+        {
+          text: PROMPT_LEARN.replace("${path}", project).replaceAll("$ARGUMENTS", "recursion"),
+          files: undefined,
+          delivery: "steer",
+        },
+        {
+          text: PROMPT_LEARN_PRACTICE.replace("${path}", project).replaceAll("$ARGUMENTS", "sorting"),
           files: undefined,
           delivery: "steer",
         },

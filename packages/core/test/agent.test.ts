@@ -168,6 +168,7 @@ describe("Agent", () => {
         "compaction",
         "explore",
         "general",
+        "learn",
         "summary",
         "title",
       ])
@@ -200,6 +201,33 @@ describe("Agent", () => {
       for (const item of agents) {
         expect(item.permissions.some((rule) => rule.action === "bash" && rule.effect !== "deny")).toBe(false)
       }
+    }),
+  )
+
+  it.effect("registers learn as a hands-off tutor agent", () =>
+    Effect.gen(function* () {
+      const agent = yield* Agent.Service
+      yield* AgentPlugin.Plugin.effect(
+        host({
+          agent: agentHost(agent),
+        }),
+      )
+
+      const learn = yield* agent.get(Agent.ID.make("learn"))
+      expect(learn).toBeDefined()
+      expect(learn?.name).toBe(Agent.Name.make("Learn"))
+      expect(learn?.mode).toBe("primary")
+      expect(learn?.hidden).toBe(false)
+      expect(learn?.instructions).toContain("Teach programming step by step")
+      expect(learn?.instructions).toContain("Quiz:")
+      expect(learn?.instructions).toContain("Practice:")
+      expect(learn?.instructions).toContain("LaTeX")
+      expect(Permission.evaluate("edit", "src/index.ts", learn?.permissions ?? []).effect).toBe("deny")
+      expect(Permission.evaluate("subagent", "*", learn?.permissions ?? []).effect).toBe("deny")
+      expect(Permission.evaluate("shell", "bun test", learn?.permissions ?? []).effect).toBe("ask")
+      expect(Permission.evaluate("generate_image", "*", learn?.permissions ?? []).effect).toBe("ask")
+      expect(Permission.evaluate("question", "*", learn?.permissions ?? []).effect).toBe("allow")
+      expect(Permission.evaluate("read", "src/index.ts", learn?.permissions ?? []).effect).toBe("allow")
     }),
   )
 
